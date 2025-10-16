@@ -1,0 +1,176 @@
+$font-family: "Sansation", sans-serif;
+$font-weight-normal: 400;
+$font-weight-bold: 700;
+
+$color-white: #ffffff;
+$color-text: #e6e6e6;
+$color-link-hover: #5d9fff;
+$color-link-active: #ffdf5d;
+$color-accent: #ffffff;
+$color-glass-bg: rgba(255, 255, 255, 0.1);
+$color-glass-border: rgba(255, 255, 255, 0.2);
+$color-glass-hover: rgba(255, 255, 255, 0.15);
+$color-mobile-bg: rgba(0, 0, 0, 0.9);
+$color-menu-bar: #fff;
+$box-shadow-glass: 0 4px 30px rgba(0, 0, 0, 0.1);
+$max-width-container: 1200px;
+$border-radius: 12px;
+$transition-base: all 0.3s ease;
+$bp-mobile: 768px;
+$bp-desktop: 1024px;
+
+.header {
+  font-family: $font-family;
+  font-weight: $font-weight-normal;
+  width: 100%;
+  position: fixed;
+  top: 10px;
+  left: 0;
+  z-index: 1000;
+  background: transparent;
+
+  .container {
+    max-width: $max-width-container;
+    margin: 0 10px;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: $border-radius;
+    background: $color-glass-bg;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid $color-glass-border;
+    box-shadow: $box-shadow-glass;
+    transition: background 0.3s ease, backdrop-filter 0.3s ease;
+
+    &:hover {
+      background: $color-glass-hover;
+      backdrop-filter: blur(15px);
+    }
+  }
+
+  .logo {
+    font-size: 1.2rem;
+    font-weight: $font-weight-bold;
+    color: $color-white;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .nav {
+    display: flex;
+    gap: 2rem;
+
+    a {
+      position: relative;
+      color: $color-text;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 1px;
+      font-size: 16px;
+      transition: color 0.3s ease;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 0%;
+        height: 2px;
+        background: $color-accent;
+        border-radius: 2px;
+        transition: width 0.3s ease;
+      }
+
+      &:hover {
+        color: $color-link-hover;
+
+        &::after {
+          width: 30%;
+        }
+      }
+
+      &.active {
+        color: $color-link-active;
+
+        &::after {
+          width: 100%;
+        }
+      }
+    }
+
+    @media (max-width: $bp-mobile) {
+      position: absolute;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: $color-mobile-bg;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: $transition-base;
+      border-bottom-left-radius: $border-radius;
+      border-bottom-right-radius: $border-radius;
+    }
+
+    &.open {
+      @media (max-width: $bp-mobile) {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: all;
+      }
+    }
+  }
+
+  .menu-toggle {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 25px;
+    height: 20px;
+
+    span {
+      display: block;
+      height: 3px;
+      background: $color-menu-bar;
+      border-radius: 2px;
+      transition: $transition-base;
+    }
+
+    &.open span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    &.open span:nth-child(2) {
+      opacity: 0;
+    }
+    &.open span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    @media (max-width: $bp-mobile) {
+      display: flex;
+    }
+  }
+
+  @media (max-width: $bp-mobile) {
+    .container {
+      margin: 0 10px;
+      padding: 1rem;
+    }
+  }
+
+  @media (min-width: $bp-desktop) {
+    .container {
+      max-width: $max-width-container;
+      margin: 0 auto;
+      padding: 1.2rem 2rem; // increased internal space
+      width: calc(100% - 80px);
+    }
+  }
+}

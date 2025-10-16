@@ -1,0 +1,37 @@
+.about {
+  padding: 6rem 2rem;
+  background: #0e0e10;
+  color: #fff;
+  text-align: center;
+
+  .about-container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .about-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #fbcf1d;
+  }
+
+  .about-text {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    color: #ccc;
+  }
+
+  .skills-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+  }
+}

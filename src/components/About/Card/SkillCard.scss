@@ -1,0 +1,35 @@
+.skill-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+  backdrop-filter: blur(10px);
+  cursor: default;
+  text-align: center;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 25px rgba(0, 216, 255, 0.15);
+    border-color: #00d8ff;
+  }
+
+  .skill-icon {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: 0.8rem;
+  }
+
+  h4 {
+    font-size: 1.2rem;
+    margin-top: 0.8rem;
+    font-weight: 600;
+  }
+
+  p {
+    color: #aaa;
+    font-size: 0.9rem;
+  }
+}
